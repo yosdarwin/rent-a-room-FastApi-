@@ -5,7 +5,9 @@ description = "Add your description here"
 readme = "README.md"
 authors = [{ name = "yosdarwin", email = "rahmiatul.rasyiqah@gmail.com" }]
 requires-python = ">=3.14"
-dependencies = []
+dependencies = [
+    "sqlmodel>=0.0.50",
+]
 
 [project.scripts]
 rent-a-room = "rent_a_room:main"
