@@ -86,12 +86,14 @@ If the ID does not exist, the API returns `404`:
 
 ```
 rent-a-room/
-├── main.py                  # FastAPI app & endpoint definitions
+├── main.py                  # FastAPI app entrypoint
 ├── pyproject.toml           # Project config & dependencies
 ├── uv.lock
 ├── .vscode/launch.json      # VS Code debug configuration
-└── src/rent_a_room/
-    ├── __init__.py
+└── App/
+    ├── routers/             # Endpoints (general.py, room.py)
+    ├── models/              # SQLModel models (room.py)
+    ├── dependencies/        # DB engine & session dependency
     └── assets/              # Static files (served at /assets)
 ```
 
