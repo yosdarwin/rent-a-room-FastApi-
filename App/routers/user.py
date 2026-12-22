@@ -1,10 +1,12 @@
 from fastapi import APIRouter, status
 from sqlalchemy.orm import selectinload
+from sqlmodel import col, select
 
 from App.dependencies.database import sessionDep
 from App.dependencies.errors import USER_NOT_FOUND
 from App.dependencies.user import UserDep, UserID
-from App.models.booking import BookingPublic
+from App.models.booking import Booking, BookingPublic
+from App.models.room import Room, RoomPublic
 from App.models.user import User, UserBase, UserPublic
 
 router = APIRouter(prefix="/user", tags=["Users"])
@@ -34,3 +36,18 @@ async def get_booking_by_user(user_id: UserID, session: sessionDep):
     if not user:
         raise USER_NOT_FOUND
     return user.bookings
+
+
+@router.get(
+    "/{user_id}/rooms", status_code=status.HTTP_200_OK, response_model=list[RoomPublic]
+)
+async def get_user_rooms(session: sessionDep, user: UserDep):
+    statement = (
+        select(Room)
+        .join(Booking, col(Booking.room_id) == Room.id)
+        .where(col(Booking.user_id) == user.id)
+        .order_by(col(Room.id))
+        .distinct()
+    )
+    result = await session.exec(statement)
+    return result.all()

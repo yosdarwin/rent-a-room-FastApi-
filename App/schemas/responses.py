@@ -4,5 +4,5 @@ from App.models.user import UserPublic
 
 
 class BookingWithDetail(BookingPublic):
-    room: RoomPublic
+    room: RoomPublic | None
     user: UserPublic
